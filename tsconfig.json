@@ -1,0 +1,81 @@
+{
+  // ─── Базові налаштування компілятора TypeScript ──────────────────────────
+  "compilerOptions": {
+
+    // ── Цільовий стандарт JS ──────────────────────────────────────────────
+    // ES2020 підтримує: optional chaining (?.), nullish coalescing (??),
+    // BigInt, Promise.allSettled, dynamic import() тощо
+    "target": "ES2020",
+
+    // ── Бібліотеки типів середовища виконання ─────────────────────────────
+    // DOM     — типи браузера (document, window, HTMLElement...)
+    // DOM.Iterable — ітерація по DOM-колекціях
+    // ES2020  — стандартні JS типи відповідно до target
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+
+    // ── Формат модулів ────────────────────────────────────────────────────
+    // ESNext — сучасні ES-модулі (import/export), webpack сам обробляє
+    "module": "ESNext",
+
+    // ── Стратегія резолюції модулів ───────────────────────────────────────
+    // bundler — оптимізована для webpack/vite (дозволяє exports у package.json)
+    "moduleResolution": "bundler",
+
+    // ── JSX ───────────────────────────────────────────────────────────────
+    // react-jsx — новий трансформ React 17+ (не потребує import React)
+    "jsx": "react-jsx",
+
+    // ── Вихідна директорія (для tsc --build, не webpack) ─────────────────
+    "outDir": "./build",
+    "rootDir": "./src",
+
+    // ── Сувора перевірка типів ────────────────────────────────────────────
+    // strict вмикає всі підпункти нижче одразу:
+    "strict": true,
+    //   strictNullChecks        — null/undefined не сумісні з іншими типами
+    //   strictFunctionTypes     — суворіша перевірка типів функцій
+    //   strictPropertyInitialization — всі поля класу мають бути ініціалізовані
+    //   noImplicitAny           — заборона неявного any
+    //   noImplicitThis          — заборона this без явного типу
+
+    // ── Додаткові перевірки ───────────────────────────────────────────────
+    "noUnusedLocals":         true,   // помилка на невикористані змінні
+    "noUnusedParameters":     true,   // помилка на невикористані параметри
+    "noFallthroughCasesInSwitch": true, // заборона fallthrough у switch
+
+    // ── Сумісність з CommonJS модулями ───────────────────────────────────
+    // esModuleInterop дозволяє: import React from 'react' замість import * as React
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    // ── Інші опції ────────────────────────────────────────────────────────
+    "allowJs": true,              // дозволяє .js файли поруч з .ts
+    "resolveJsonModule": true,    // дозволяє import data from './data.json'
+    "isolatedModules": true,      // кожен файл — окремий модуль (потрібно для babel)
+    "skipLibCheck": true,         // пропускає перевірку .d.ts у node_modules (швидше)
+    "forceConsistentCasingInFileNames": true, // однаковий регістр у шляхах
+
+    // ── Path aliases (відповідають webpack resolve.alias) ─────────────────
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/Components/*"],
+      "@pages/*":      ["src/Pages/*"],
+      "@context/*":    ["src/context/*"],
+      "@data/*":       ["src/data/*"]
+    }
+  },
+
+  // ── Які файли компілювати ─────────────────────────────────────────────────
+  "include": ["src/**/*"],
+
+  // ── Що виключити ─────────────────────────────────────────────────────────
+  "exclude": [
+    "node_modules",
+    "build",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.test.js",
+    "**/*.test.jsx",
+    "cypress"
+  ]
+}
